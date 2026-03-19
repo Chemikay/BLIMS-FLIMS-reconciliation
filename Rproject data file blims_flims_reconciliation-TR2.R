@@ -140,22 +140,22 @@ sample_id_matches <- wdl5 %>%
   inner_join(lab_long, by = c("wdl_sample_id" = "lab_sample_id")) %>%
   rename(wdl_collection_date = collection_date.x,
          lab_collection_date = collection_date.y)
-#980 same as "result" but kept this code to assist with analyses below. id_type column denotes the sample ID type present in lab data
+#980 same as "result" but kept this code to assist with analyses below. id_type column denotes the sample ID type present in lab data.
 
 #filter ID matches to discern when collection dates differ
 non_matching_dates <- sample_id_matches %>%
   filter(wdl_collection_date != lab_collection_date) 
-  #669 samples that share sample IDs but have different collection dates between wdl and lab. id_type column denotes the sample ID type present in lab data         
+  #669 samples that share sample IDs but have different collection dates between wdl and lab. id_type column denotes the sample ID type present in lab data.       
 
 #looking at the result df, there are instances where the sample collection dates do not match between the wdl5 and lab_list4
 join3 <- wdl5 %>%
   inner_join(lab_list4, by = c("wdl_sample_id" = "blims_sample_i_ds", "collection_date" = "collection_date")) %>%
   rename('wdl_blims_id' = 'wdl_sample_id')
-  #301 samples that share a BLIMS ID and have the same collection date
+  #301 samples that share a BLIMS ID and have the same collection date.
 join4 <- wdl5 %>%
   inner_join(lab_list4, by = c("wdl_sample_id" = "flims_sample_i_ds", "collection_date" = "collection_date"))%>%
   rename('wdl_flims_id' = 'wdl_sample_id')
-  #10 samples that share a FLIMS ID and have the same collection date
+  #10 samples that share a FLIMS ID and have the same collection date.
 result2 <- bind_rows(join3, join4)
 #311 samples where sample IDs AND collection dates match.
 
@@ -167,7 +167,7 @@ matching_samples <- wdl5 %>%
 #records in wdl5 with no matching sample ID in lab_long
 non_matching_ids <- wdl5 %>%
   anti_join(lab_long, by = c("wdl_sample_id" = "lab_sample_id"))
-#453 samples in wdl with no matching sample IDs in lab
+#453 samples in wdl with no matching sample IDs in lab.
 
 #make a df of the matching IDs. same as "sample_id_matches" and "result", but formatted a little different.      
 matching <- bind_rows(
@@ -192,7 +192,7 @@ lab_list5 <- lab_list4 %>%
   )
 #remove example row
 lab_list5 <- lab_list5 %>% filter(station_lab != "Example")
-#122 samples in lab that dont have matching IDs in wdl
+#122 samples in lab that dont have matching IDs in wdl.
 
 #filter out sample records that list year 2025 in the sample IDs in Lab
 #first for blims IDs
@@ -348,4 +348,4 @@ write.csv(year_2025_wdl, "year_2025_wdl.csv", row.names = FALSE) #4 samples
 write.csv(join2, "join2.csv", row.names = FALSE) #46 samples
 write.csv(wdl_blims_serial, "wdl_blims_serial.csv", row.names = FALSE) #wdl samples with ID #s that have less than 5 digits following the "B"
 write.csv(lab_blims_serial, "lab_blims_serial.csv", row.names = FALSE) #lab samples with ID #s that have less than 5 digits following the "B"
-
+write.csv(serial_conflicts2, "serial_conflicts.csv", row.names = FALSE)
